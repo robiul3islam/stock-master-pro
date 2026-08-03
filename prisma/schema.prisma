@@ -10,27 +10,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ApprovalStatus {
-  APPROVED
-  PENDING
-  REJECTED
-}
-
-enum Marketplace {
-  ADOBE_STOCK
-  SHUTTERSTOCK
-  FREEPIK
-  VECTEEZY
-  PNGTREE
-  CREATIVE_FABRICA
-}
-
-enum Opportunity {
-  HIGH
-  MEDIUM
-  SATURATED
-}
-
 model User {
   id        String   @id @default(cuid())
   name      String
@@ -61,9 +40,9 @@ model PortfolioFile {
   userId           String
   filename         String
   title            String
-  marketplace      Marketplace
+  marketplace      String        // ADOBE_STOCK | SHUTTERSTOCK | FREEPIK | VECTEEZY | PNGTREE | CREATIVE_FABRICA
   categoryId       String?
-  status           ApprovalStatus @default(PENDING)
+  status           String         @default("PENDING") // APPROVED | PENDING | REJECTED
   coverUrl         String
   epsUrl           String?
   jpgUrl           String?
@@ -91,7 +70,7 @@ model EarningsRecord {
   id          String      @id @default(cuid())
   userId      String
   fileId      String?
-  marketplace Marketplace
+  marketplace String     // ADOBE_STOCK | SHUTTERSTOCK | FREEPIK | VECTEEZY | PNGTREE | CREATIVE_FABRICA
   amount      Float
   date        DateTime    @default(now())
 
@@ -105,7 +84,7 @@ model EarningsRecord {
 model DownloadRecord {
   id          String      @id @default(cuid())
   fileId      String
-  marketplace Marketplace
+  marketplace String     // ADOBE_STOCK | SHUTTERSTOCK | FREEPIK | VECTEEZY | PNGTREE | CREATIVE_FABRICA
   date        DateTime    @default(now())
   count       Int         @default(1)
 
@@ -122,7 +101,7 @@ model Keyword {
   competition      Float       @default(0)
   commercialIntent Float       @default(0)
   finalScore       Float       @default(0)
-  opportunity      Opportunity @default(MEDIUM)
+  opportunity      String      @default("MEDIUM") // HIGH | MEDIUM | SATURATED
   createdAt        DateTime    @default(now())
 
   @@index([finalScore])
@@ -153,7 +132,7 @@ model Competitor {
   userId        String
   contributorId String
   name          String
-  marketplace   Marketplace
+  marketplace   String   // ADOBE_STOCK | SHUTTERSTOCK | FREEPIK | VECTEEZY | PNGTREE | CREATIVE_FABRICA
   profileUrl    String
   coverUrl      String?
   mainNiche     String?
@@ -188,7 +167,7 @@ model MetadataTemplate {
   userId        String
   topic         String
   style         String?
-  marketplace   Marketplace
+  marketplace   String      // ADOBE_STOCK | SHUTTERSTOCK | FREEPIK | VECTEEZY | PNGTREE | CREATIVE_FABRICA
   language      String      @default("English")
   commercialUse Boolean     @default(true)
   title         String
