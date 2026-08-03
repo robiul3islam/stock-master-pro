@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Geist";
+  src: local("Geist"), local("Inter");
+  font-display: swap;
+}
+
+:root,
+.dark {
+  --surface: #131313;
+  --surface-dim: #131313;
+  --surface-bright: #393939;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1b1b1b;
+  --surface-container: #20201f;
+  --surface-container-high: #2a2a2a;
+  --surface-container-highest: #353535;
+  --on-surface: #e5e2e1;
+  --on-surface-variant: #c7c4d7;
+  --inverse-surface: #e5e2e1;
+  --inverse-on-surface: #313030;
+  --outline: #908fa0;
+  --outline-variant: #464554;
+  --surface-tint: #c0c1ff;
+  --primary: #6366f1;
+  --on-primary: #ffffff;
+  --primary-container: #8083ff;
+  --on-primary-container: #0d0096;
+  --inverse-primary: #494bd6;
+  --secondary: #10b981;
+  --on-secondary: #003824;
+  --secondary-container: #00a572;
+  --on-secondary-container: #00311f;
+  --tertiary: #ffb783;
+  --on-tertiary: #4f2500;
+  --tertiary-container: #d97721;
+  --on-tertiary-container: #452000;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --background: #1b1b1b;
+  --on-background: #e5e2e1;
+  --surface-variant: #353535;
+  --system-red: #eb1000;
+  --surface-elevated: #2a2a2a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+.light {
+  --surface: #f7f7f8;
+  --surface-dim: #e9e9ec;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f2f4;
+  --surface-container: #eceef2;
+  --surface-container-high: #e4e5ea;
+  --surface-container-highest: #dcdde3;
+  --on-surface: #16161a;
+  --on-surface-variant: #47454f;
+  --inverse-surface: #16161a;
+  --inverse-on-surface: #f2f2f4;
+  --outline: #767680;
+  --outline-variant: #c7c5d0;
+  --surface-tint: #6366f1;
+  --primary: #6366f1;
+  --on-primary: #ffffff;
+  --primary-container: #e1e0ff;
+  --on-primary-container: #0d0096;
+  --inverse-primary: #c0c1ff;
+  --secondary: #10b981;
+  --on-secondary: #ffffff;
+  --secondary-container: #d3f5e6;
+  --on-secondary-container: #00311f;
+  --tertiary: #d97721;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ffdcc5;
+  --on-tertiary-container: #452000;
+  --error: #eb1000;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --background: #f7f7f8;
+  --on-background: #16161a;
+  --surface-variant: #e4e5ea;
+  --system-red: #eb1000;
+  --surface-elevated: #ffffff;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--on-background);
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-data {
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-container-high);
+  border-radius: 9999px;
+}
+
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(27, 27, 27, 0.7);
+}
+.light .glass {
+  background: rgba(247, 247, 248, 0.75);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-container-high) 0%,
+    var(--surface-container-highest) 50%,
+    var(--surface-container-high) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
